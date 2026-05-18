@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BNS-SAMPROFF AI Trading Demo</title>
+    <meta
+      name="description"
+      content="BNS-SAMPROFF AI trading demo platform for simulated crypto and commodity paper trading."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Demo trading navigation">
+        <a class="brand" href="#dashboard" aria-label="BNS-SAMPROFF AI Trading Demo">
+          <span class="brand-mark">AI</span>
+          <span>
+            <strong>BNS-SAMPROFF</strong>
+            <small>Trading Demo</small>
+          </span>
+        </a>
+
+        <nav class="side-nav">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#scanner">AI Scanner</a>
+          <a href="#paper-trading">Paper Trades</a>
+          <a href="#wallet">Demo Wallet</a>
+          <a href="#register">Register</a>
+          <a href="#login">Login</a>
+        </nav>
+
+        <div class="mode-card">
+          <span class="live-dot" aria-hidden="true"></span>
+          <strong>Demo Mode Only</strong>
+          <p>No real deposits, no live borrowing, no live trading, and no investment advice.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Simulated AI Arbitrage Scanner</p>
+            <h1>Crypto & Commodity Paper Trading Bot</h1>
+          </div>
+          <div class="top-actions">
+            <a class="ghost-button" href="mailto:samproff2017@gmail.com">samproff2017@gmail.com</a>
+            <a class="ghost-button" href="#login">Login</a>
+            <a class="primary-button" href="#register">Create Demo Account</a>
+          </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-grid">
+          <article class="hero-panel">
+            <canvas id="marketCanvas" width="900" height="360" aria-label="Animated market chart"></canvas>
+            <div class="hero-copy">
+              <span>Protected Prototype</span>
+              <h2>AI Bot detects simulated trading moves before risking real money.</h2>
+              <p>
+                This demo uses mock market prices, simulated arbitrage scoring, and paper trades only. It is built for
+                education, business planning, and future licensed integration.
+              </p>
+            </div>
+          </article>
+
+          <section class="metric-grid" aria-label="Demo trading metrics">
+            <article class="metric-card">
+              <span>Demo Equity</span>
+              <strong id="equityValue">GHS 50,000.00</strong>
+              <small>Paper balance</small>
+            </article>
+            <article class="metric-card">
+              <span>Bot Confidence</span>
+              <strong id="confidenceValue">82%</strong>
+              <small>Simulated signal quality</small>
+            </article>
+            <article class="metric-card">
+              <span>Open Paper Trades</span>
+              <strong id="tradeCount">0</strong>
+              <small>No real execution</small>
+            </article>
+          </section>
+        </section>
+
+        <section class="notice-panel" role="note">
+          <strong>Important risk and compliance notice</strong>
+          <p>
+            This platform is a front-end demo. It does not accept real client deposits, does not borrow funds, does not
+            connect to crypto exchanges, does not provide investment advice, and does not execute live trades. Live
+            crypto, lending, custody, and payment services require properly licensed partners, KYC/AML controls, legal
+            approval, and regulator compliance.
+          </p>
+        </section>
+
+        <section id="scanner" class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">AI Scanner</p>
+              <h2>Simulated opportunity detection</h2>
+            </div>
+            <button id="refreshSignals" class="ghost-button" type="button">Refresh Signals</button>
+          </div>
+
+          <div id="marketCards" class="market-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="paper-trading" class="section-block two-column">
+          <article class="trade-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Paper Trading</p>
+                <h2>Open a simulated trade</h2>
+              </div>
+            </div>
+
+            <form id="tradeForm" class="trade-form">
+              <label>
+                Asset
+                <select id="assetSelect"></select>
+              </label>
+              <label>
+                Direction
+                <select id="directionSelect">
+                  <option value="BUY">BUY</option>
+                  <option value="SELL">SELL</option>
+                </select>
+              </label>
+              <label>
+                Demo Amount (GHS)
+                <input id="amountInput" type="number" min="100" step="100" value="1000" />
+              </label>
+              <label>
+                Simulated Leverage
+                <select id="leverageSelect">
+                  <option value="1">1x responsible mode</option>
+                  <option value="2">2x demo only</option>
+                  <option value="3">3x demo only</option>
+                </select>
+              </label>
+              <button id="tradeSubmit" class="primary-button" type="submit">Login to Open Paper Trade</button>
+            </form>
+          </article>
+
+          <article class="trade-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Activity</p>
+                <h2>Paper trade log</h2>
+              </div>
+              <button id="clearTrades" class="ghost-button" type="button">Clear</button>
+            </div>
+            <div id="tradeLog" class="trade-log" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <section id="wallet" class="section-block access-grid">
+          <article class="wallet-card">
+            <p class="eyebrow">Demo Wallet</p>
+            <h2>MTN MoMo payment instructions</h2>
+            <p>
+              For this prototype, deposits are not collected inside the app. Future production payments should use a
+              licensed payment service provider and verified business wallet.
+            </p>
+            <dl>
+              <div>
+                <dt>Main MTN MoMo Number</dt>
+                <dd>+233 596 308 848</dd>
+              </div>
+              <div>
+                <dt>Official Email</dt>
+                <dd>samproff2017@gmail.com</dd>
+              </div>
+              <div>
+                <dt>Wallet Status</dt>
+                <dd>Demo display only</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article id="register" class="register-card">
+            <p class="eyebrow">Client Access</p>
+            <h2>Email registration</h2>
+            <form id="registerForm" class="register-form">
+              <label>
+                Full Name
+                <input id="nameInput" type="text" placeholder="Client name" required />
+              </label>
+              <label>
+                Email Address
+                <input id="emailInput" type="email" placeholder="client@example.com" required />
+              </label>
+              <label>
+                Password
+                <input id="passwordInput" type="password" minlength="6" placeholder="Minimum 6 characters" required />
+              </label>
+              <button class="primary-button" type="submit">Create Demo Login</button>
+            </form>
+            <div id="accountStatus" class="account-status">No demo client registered on this browser yet.</div>
+          </article>
+
+          <article id="login" class="login-card">
+            <p class="eyebrow">Demo Login</p>
+            <h2>Access paper trading</h2>
+            <form id="loginForm" class="register-form">
+              <label>
+                Email Address
+                <input id="loginEmailInput" type="email" placeholder="client@example.com" required />
+              </label>
+              <label>
+                Password
+                <input id="loginPasswordInput" type="password" minlength="6" placeholder="Your demo password" required />
+              </label>
+              <button class="primary-button" type="submit">Login to Demo Account</button>
+            </form>
+            <div id="loginStatus" class="account-status warning">Login required before opening paper trades.</div>
+            <button id="logoutButton" class="ghost-button logout-button" type="button">Logout Demo Account</button>
+          </article>
+        </section>
+
+        <footer>
+          <strong>BNS-SAMPROFF AI Trading Demo</strong>
+          <span>Educational paper trading prototype. No live trading. No real deposits.</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
